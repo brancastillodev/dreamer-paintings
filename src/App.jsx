@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./Components/Navbar";
 import AppRoutes from "./Components/AppRoutes";
@@ -8,15 +7,13 @@ import "./styles/app.css";
 
 function App() {
   const [hidden, setHidden] = useState(false);
-  const location = useLocation();
-  const isPaintings = location.pathname === "/paintings";
 
   function handleOpen() {
     setHidden(!hidden);
   }
 
   return (
-    <div className={`all-all${isPaintings ? " all-all--paintings" : ""}`}>
+    <div className="all-all">
       <Analytics />
       <Navbar isOpen={handleOpen} />
       {hidden && <Hidden click={handleOpen} />}
